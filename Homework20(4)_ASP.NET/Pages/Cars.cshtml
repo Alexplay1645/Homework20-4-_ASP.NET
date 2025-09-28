@@ -1,0 +1,35 @@
+﻿@page
+@model Homework20_4__ASP.NET.Pages.CarsModel
+@{
+    ViewData["Title"] = "Cars";
+}
+
+<h2>Автомобили</h2>
+
+<h3>Добавить автомобили через POST</h3>
+<form method="post">
+    @for (int i = 0; i < 3; i++)
+    {
+        <div>
+            <input type="text" name="Cars[@i].Brand" placeholder="Марка" />
+            <input type="text" name="Cars[@i].Model" placeholder="Модель" />
+            <input type="number" name="Cars[@i].Year" placeholder="Год" />
+        </div>
+    }
+    <button type="submit">Добавить автомобили</button>
+</form>
+
+<h3>Существующие автомобили:</h3>
+@if (Model.CarList.Any())
+{
+    <ul>
+        @foreach (var car in Model.CarList)
+        {
+            <li>@car.Brand @car.Model (@car.Year)</li>
+        }
+    </ul>
+}
+else
+{
+    <p>Автомобили отсутствуют.</p>
+}
